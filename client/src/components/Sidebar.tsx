@@ -70,35 +70,29 @@ export function Sidebar() {
 
       {/* Navigation Menu */}
       <nav className="flex-1 px-4 py-6 space-y-2">
-        <Link href="/">
-          <a className={`flex items-center px-4 py-3 rounded-lg font-medium transition-colors ${
-            location === "/" 
-              ? "bg-spotify-green/10 text-spotify-green" 
-              : "hover:bg-gray-100 dark:hover:bg-gray-700"
-          }`}>
-            <Home className="mr-3" size={20} />
-            Home
-          </a>
+        <Link href="/" className={`flex items-center px-4 py-3 rounded-lg font-medium transition-colors ${
+          location === "/" 
+            ? "bg-spotify-green/10 text-spotify-green" 
+            : "hover:bg-gray-100 dark:hover:bg-gray-700"
+        }`}>
+          <Home className="mr-3" size={20} />
+          Home
         </Link>
-        <Link href="/search">
-          <a className={`flex items-center px-4 py-3 rounded-lg font-medium transition-colors ${
-            location === "/search" 
-              ? "bg-spotify-green/10 text-spotify-green" 
-              : "hover:bg-gray-100 dark:hover:bg-gray-700"
-          }`}>
-            <Search className="mr-3" size={20} />
-            Search
-          </a>
+        <Link href="/search" className={`flex items-center px-4 py-3 rounded-lg font-medium transition-colors ${
+          location === "/search" 
+            ? "bg-spotify-green/10 text-spotify-green" 
+            : "hover:bg-gray-100 dark:hover:bg-gray-700"
+        }`}>
+          <Search className="mr-3" size={20} />
+          Search
         </Link>
-        <Link href="/library">
-          <a className={`flex items-center px-4 py-3 rounded-lg font-medium transition-colors ${
-            location === "/library" 
-              ? "bg-spotify-green/10 text-spotify-green" 
-              : "hover:bg-gray-100 dark:hover:bg-gray-700"
-          }`}>
-            <Library className="mr-3" size={20} />
-            Your Library
-          </a>
+        <Link href="/library" className={`flex items-center px-4 py-3 rounded-lg font-medium transition-colors ${
+          location === "/library" 
+            ? "bg-spotify-green/10 text-spotify-green" 
+            : "hover:bg-gray-100 dark:hover:bg-gray-700"
+        }`}>
+          <Library className="mr-3" size={20} />
+          Your Library
         </Link>
         
         {/* Playlists Section */}
@@ -156,10 +150,8 @@ export function Sidebar() {
           
           <div className="space-y-1">
             {playlists.map((playlist) => (
-              <Link key={playlist.id} href={`/playlist/${playlist.id}`}>
-                <a className="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
-                  {playlist.name}
-                </a>
+              <Link key={playlist.id} href={`/playlist/${playlist.id}`} className="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                {playlist.name}
               </Link>
             ))}
           </div>
