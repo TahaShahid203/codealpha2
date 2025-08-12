@@ -94,12 +94,28 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
   const playTrack = (track: Track) => {
     setCurrentTrack(track);
+    
+    // For demo tracks that don't have actual files, we'll use a placeholder
+    if (track.id.startsWith('default-')) {
+      // Don't try to play actual audio for demo tracks
+      console.log(`Demo track: ${track.title} by ${track.artist}`);
+      setIsPlaying(true);
+      setDuration(track.duration);
+      return;
+    }
+    
     audio.src = `/api/tracks/file/${track.fileName}`;
     audio.play().catch(console.error);
   };
 
   const togglePlayPause = () => {
     if (!currentTrack) return;
+    
+    // Handle demo tracks
+    if (currentTrack.id.startsWith('default-')) {
+      setIsPlaying(!isPlaying);
+      return;
+    }
     
     if (isPlaying) {
       audio.pause();

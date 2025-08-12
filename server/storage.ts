@@ -31,6 +31,54 @@ export class MemStorage implements IStorage {
     this.users = new Map();
     this.tracks = new Map();
     this.playlists = new Map();
+    
+    // Add three default tracks
+    this.initializeDefaultTracks();
+  }
+  
+  private initializeDefaultTracks() {
+    const defaultTracks = [
+      {
+        id: "default-1",
+        title: "Sunrise Melody",
+        artist: "Morning Echoes",
+        album: "Dawn Chronicles",
+        genre: "Pop",
+        duration: 240,
+        fileName: "sunrise-melody.mp3",
+        filePath: "uploads/default-1.mp3",
+        fileSize: 3840000,
+        uploadedAt: new Date("2024-01-15T08:30:00Z")
+      },
+      {
+        id: "default-2", 
+        title: "Ocean Waves",
+        artist: "Blue Horizon",
+        album: "Coastal Dreams",
+        genre: "Electronic",
+        duration: 195,
+        fileName: "ocean-waves.mp3",
+        filePath: "uploads/default-2.mp3",
+        fileSize: 3120000,
+        uploadedAt: new Date("2024-01-14T14:20:00Z")
+      },
+      {
+        id: "default-3",
+        title: "Mountain High",
+        artist: "Alpine Sound",
+        album: "Peak Experience",
+        genre: "Rock",
+        duration: 285,
+        fileName: "mountain-high.mp3",
+        filePath: "uploads/default-3.mp3", 
+        fileSize: 4560000,
+        uploadedAt: new Date("2024-01-13T19:45:00Z")
+      }
+    ];
+    
+    defaultTracks.forEach(track => {
+      this.tracks.set(track.id, track);
+    });
   }
 
   async getUser(id: string): Promise<User | undefined> {

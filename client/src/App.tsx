@@ -8,12 +8,16 @@ import { MusicProvider } from "@/contexts/MusicContext";
 import { Sidebar } from "@/components/Sidebar";
 import { MusicPlayer } from "@/components/MusicPlayer";
 import Home from "@/pages/Home";
+import Search from "@/pages/Search";
+import Library from "@/pages/Library";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/search" component={Search} />
+      <Route path="/library" component={Library} />
       <Route component={NotFound} />
     </Switch>
   );
