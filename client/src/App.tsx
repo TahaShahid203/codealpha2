@@ -10,6 +10,7 @@ import { MusicPlayer } from "@/components/MusicPlayer";
 import Home from "@/pages/Home";
 import Search from "@/pages/Search";
 import Library from "@/pages/Library";
+import Playlist from "@/pages/Playlist";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/search" component={Search} />
       <Route path="/library" component={Library} />
+      <Route path="/playlist/:id" component={Playlist} />
       <Route component={NotFound} />
     </Switch>
   );

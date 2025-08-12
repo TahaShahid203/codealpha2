@@ -43,11 +43,19 @@ export function MusicPlayer() {
       <div className="flex items-center justify-between max-w-screen-xl mx-auto">
         {/* Current Track Info */}
         <div className="flex items-center space-x-3 flex-1 min-w-0">
-          <div className="w-14 h-14 bg-gradient-to-br from-spotify-green to-purple-600 rounded-lg flex items-center justify-center">
-            <div className="text-white text-lg font-bold">
-              {currentTrack.title.charAt(0).toUpperCase()}
+          {currentTrack.albumArt ? (
+            <img 
+              src={currentTrack.albumArt} 
+              alt={`${currentTrack.album} cover`}
+              className="w-14 h-14 rounded-lg object-cover"
+            />
+          ) : (
+            <div className="w-14 h-14 bg-gradient-to-br from-spotify-green to-purple-600 rounded-lg flex items-center justify-center">
+              <div className="text-white text-lg font-bold">
+                {currentTrack.title.charAt(0).toUpperCase()}
+              </div>
             </div>
-          </div>
+          )}
           <div className="min-w-0 flex-1">
             <h4 className="font-semibold text-sm truncate text-spotify-green">
               {currentTrack.title}

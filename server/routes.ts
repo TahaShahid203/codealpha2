@@ -79,17 +79,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: 'No audio file provided' });
       }
 
-      const { title, artist, album, genre, duration } = req.body;
+      const { title, artist, album, genre, year } = req.body;
       
       const trackData = insertTrackSchema.parse({
         title,
         artist,
         album,
         genre,
-        duration: parseInt(duration),
+        year: year ? parseInt(year) : undefined,
         fileName: req.file.originalname,
         filePath: req.file.path,
         fileSize: req.file.size,
+        duration: 0, // Will be detected from file metadata in a real implementation
       });
 
       const track = await storage.createTrack(trackData);
@@ -243,6 +244,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ message: 'Failed to remove track from playlist' });
     }
+  });
+
+  // Placeholder album art endpoint for demo tracks
+  app.get("/api/placeholder-art/:id", (req, res) => {
+    const { id } = req.params;
+    
+    // Generate a simple SVG placeholder with different colors for each ID
+    const colors = [
+      { bg: "#6366f1", fg: "#ffffff" }, // indigo
+      { bg: "#06b6d4", fg: "#ffffff" }, // cyan  
+      { bg: "#10b981", fg: "#ffffff" }, // emerald
+    ];
+    
+    const colorIndex = (parseInt(id) - 1) % colors.length;
+    const color = colors[colorIndex];
+    
+    const svg = `
+      <svg width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="300" fill="${color.bg}"/>
+        <circle cx="150" cy="120" r="40" fill="${color.fg}" opacity="0.3"/>
+        <rect x="120" y="180" width="60" height="8" fill="${color.fg}" opacity="0.3"/>
+        <rect x="130" y="200" width="40" height="6" fill="${color.fg}" opacity="0.2"/>
+      </svg>
+    `;
+    
+    res.setHeader('Content-Type', 'image/svg+xml');
+    res.send(svg);
   });
 
   const httpServer = createServer(app);

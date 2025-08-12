@@ -135,7 +135,11 @@ export default function Library() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {playlists.map((playlist) => (
-                  <Card key={playlist.id} className="bg-white dark:bg-dark-card hover:shadow-md transition-all group cursor-pointer">
+                  <Card 
+                    key={playlist.id} 
+                    className="bg-white dark:bg-dark-card hover:shadow-md transition-all group cursor-pointer"
+                    onClick={() => window.history.pushState({}, '', `/playlist/${playlist.id}`)}
+                  >
                     <CardContent className="p-4">
                       <div className="relative mb-4">
                         <div className="w-full aspect-square bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">

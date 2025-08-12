@@ -56,12 +56,19 @@ export function TrackCard({ track, showAddToPlaylist = true }: TrackCardProps) {
       <Card className="bg-white dark:bg-dark-card hover:shadow-md transition-all group cursor-pointer">
         <CardContent className="p-4">
           <div className="relative mb-4">
-            {/* Placeholder image - in a real app this would come from track metadata */}
-            <div className="w-full aspect-square bg-gradient-to-br from-spotify-green to-purple-600 rounded-lg flex items-center justify-center">
-              <div className="text-white text-4xl font-bold opacity-50">
-                {track.title.charAt(0).toUpperCase()}
+            {track.albumArt ? (
+              <img 
+                src={track.albumArt} 
+                alt={`${track.album} cover`}
+                className="w-full aspect-square rounded-lg object-cover"
+              />
+            ) : (
+              <div className="w-full aspect-square bg-gradient-to-br from-spotify-green to-purple-600 rounded-lg flex items-center justify-center">
+                <div className="text-white text-4xl font-bold opacity-50">
+                  {track.title.charAt(0).toUpperCase()}
+                </div>
               </div>
-            </div>
+            )}
             
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
               <div className="flex items-center space-x-3">

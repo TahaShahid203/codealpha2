@@ -15,10 +15,12 @@ export const tracks = pgTable("tracks", {
   artist: text("artist").notNull(),
   album: text("album").notNull(),
   genre: text("genre").notNull(),
+  year: integer("year"),
   duration: integer("duration").notNull(), // in seconds
   fileName: text("file_name").notNull(),
   filePath: text("file_path").notNull(),
   fileSize: integer("file_size").notNull(),
+  albumArt: text("album_art"), // path to album artwork image
   uploadedAt: timestamp("uploaded_at").notNull().default(sql`now()`),
 });
 
@@ -26,6 +28,7 @@ export const playlists = pgTable("playlists", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   description: text("description"),
+  coverImage: text("cover_image"), // path to playlist cover image
   trackIds: text("track_ids").array().default([]),
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
 });

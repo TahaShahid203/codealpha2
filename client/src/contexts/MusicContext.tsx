@@ -95,12 +95,24 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const playTrack = (track: Track) => {
     setCurrentTrack(track);
     
-    // For demo tracks that don't have actual files, we'll use a placeholder
+    // For demo tracks that don't have actual files, simulate playback
     if (track.id.startsWith('default-')) {
-      // Don't try to play actual audio for demo tracks
-      console.log(`Demo track: ${track.title} by ${track.artist}`);
       setIsPlaying(true);
       setDuration(track.duration);
+      setCurrentTime(0);
+      
+      // Simulate time progression for demo tracks
+      const interval = setInterval(() => {
+        setCurrentTime(prev => {
+          if (prev >= track.duration) {
+            setIsPlaying(false);
+            clearInterval(interval);
+            return prev;
+          }
+          return prev + 1;
+        });
+      }, 1000);
+      
       return;
     }
     

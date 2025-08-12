@@ -44,10 +44,12 @@ export class MemStorage implements IStorage {
         artist: "Morning Echoes",
         album: "Dawn Chronicles",
         genre: "Pop",
+        year: 2024,
         duration: 240,
         fileName: "sunrise-melody.mp3",
         filePath: "uploads/default-1.mp3",
         fileSize: 3840000,
+        albumArt: "/api/placeholder-art/1",
         uploadedAt: new Date("2024-01-15T08:30:00Z")
       },
       {
@@ -56,10 +58,12 @@ export class MemStorage implements IStorage {
         artist: "Blue Horizon",
         album: "Coastal Dreams",
         genre: "Electronic",
+        year: 2023,
         duration: 195,
         fileName: "ocean-waves.mp3",
         filePath: "uploads/default-2.mp3",
         fileSize: 3120000,
+        albumArt: "/api/placeholder-art/2",
         uploadedAt: new Date("2024-01-14T14:20:00Z")
       },
       {
@@ -68,10 +72,12 @@ export class MemStorage implements IStorage {
         artist: "Alpine Sound",
         album: "Peak Experience",
         genre: "Rock",
+        year: 2024,
         duration: 285,
         fileName: "mountain-high.mp3",
         filePath: "uploads/default-3.mp3", 
         fileSize: 4560000,
+        albumArt: "/api/placeholder-art/3",
         uploadedAt: new Date("2024-01-13T19:45:00Z")
       }
     ];
@@ -112,7 +118,9 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const track: Track = { 
       ...insertTrack, 
-      id, 
+      id,
+      year: insertTrack.year ?? null,
+      albumArt: insertTrack.albumArt ?? null,
       uploadedAt: new Date() 
     };
     this.tracks.set(id, track);
@@ -158,7 +166,8 @@ export class MemStorage implements IStorage {
       id, 
       createdAt: new Date(),
       trackIds: insertPlaylist.trackIds || [],
-      description: insertPlaylist.description || null
+      description: insertPlaylist.description || null,
+      coverImage: insertPlaylist.coverImage ?? null
     };
     this.playlists.set(id, playlist);
     return playlist;
